@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'ÉMANATION | Haute Parfumerie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            --primary: #111111;
+            --accent: #bc9c22; /* Champagne Gold */
+            --bg-light: #faf9f6; /* Off-white/Alabaster */
+            --text-muted: #666666;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-light);
+            color: var(--primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 249, 246, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .cart-icon-wrapper {
+            position: relative;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .cart-count {
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 5px;
+            transition: var(--transition);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            margin-top: 60px;
+            background: radial-gradient(circle, rgba(245,240,228,1) 0%, rgba(250,249,246,1) 70%);
+        }
+
+        .hero sub-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+        }
+
+        /* --- MAIN STOREFRONT --- */
+        .store-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        /* --- PRODUCT CARD ($2K Aesthetic) --- */
+        .product-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 4px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        }
+
+        .product-emoji {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0px 10px 10px rgba(0,0,0,0.08));
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-emoji {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        .product-type {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .product-title {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-add {
+            background: var(--primary);
+            color: white;
+            border: 1px solid var(--primary);
+            padding: 0.9rem 1.5rem;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-weight: 500;
+        }
+
+        .btn-add:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        /* --- SLIDE-OUT CART SLIDER --- */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            max-width: 100%;
+            height: 100vh;
+            background: white;
+            z-index: 200;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            padding: 2.5rem;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-header h2 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 400;
+        }
+
+        .close-cart {
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .cart-items-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f9f9f9;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+            margin-left: 1rem;
+        }
+
+        .cart-item-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+        }
+
+        .cart-item-price {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: #cc0000;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .cart-footer {
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-serif);
+        }
+
+        .btn-checkout {
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-checkout:hover {
+            background: #a3841a;
+        }
+
+        /* Dark overlay when cart is open */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.3);
+            z-index: 150;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .cart-sidebar { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">L'ÉMANATION</a>
+            <div class="cart-icon-wrapper" onclick="toggleCart()">
+                Cart <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <p class="hero-sub-title">Olfactive Artistry</p>
+        <h1>Scents engineered to capture untamed memories.</h1>
+    </section>
+
+    <main class="store-container">
+        <h2 class="section-title">The Collection</h2>
+        <div class="products-grid" id="products-grid">
+            </div>
+    </main>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Selection</h2>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items-list" id="cart-items-list">
+            </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        // High-end perfume product database
+        const products = [
+            { id: 1, name: "Mystic Oud", emoji: "🪵", price: 245, type: "Extrait de Parfum", desc: "Smoky agarwood paired with rare crimson saffron." },
+            { id: 2, name: "Santal Crème", emoji: "🥛", price: 195, type: "Eau de Parfum", desc: "Smooth Australian sandalwood wrapped in rich vanilla cream." },
+            { id: 3, name: "Vert Noir", emoji: "🍃", price: 210, type: "Eau de Parfum", desc: "Crushed mint leaves, wild vetiver, and dark, damp earth." },
+            { id: 4, name: "Petale Minuit", emoji: "🌹", price: 260, type: "Extrait de Parfum", desc: "Midnight rose, midnight-blooming jasmine, and black amber." },
+            { id: 5, name: "Citron Or", emoji: "🍋", price: 185, type: "Eau de Toilette", desc: "Sun-drenched Sicilian bergamot and bright coastal ozone." },
+            { id: 6, name: "Fumée d'Ambre", emoji: "🔥", price: 280, type: "Pure Parfum", desc: "Warm resinous amber infused with sweet pipe tobacco smoke." }
+        ];
+
+        let cart = [];
+
+        // 1. Render Products onto Page
+        function displayProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div>
+                        <div class="product-emoji">${product.emoji}</div>
+                        <div class="product-type">${product.type}</div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-desc">${product.desc}</p>
+                    </div>
+                    <div>
+                        <div class="product-price">$${product.price}.00</div>
+                        <button class="btn-add" onclick="addToCart(${product.id})">Add To Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 2. Cart Toggle Mechanism
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        // 3. Add Item to Cart Array
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const targetCartItem = cart.find(item => item.id === productId);
+
+            if (targetCartItem) {
+                targetCartItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartUI();
+            // Optional premium touch: open the cart sidebar automatically when item is added
+            toggleCart();
+        }
+
+        // 4. Remove Item from Cart Array
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        // 5. Sync Data changes with HTML UI
+        function updateCartUI() {
+            // Update total item count badge
+            const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+            document.getElementById('cart-count').innerText = totalItems;
+
+            // Render items list inside sidebar
+            const list = document.getElementById('cart-items-list');
+            if (cart.length === 0) {
+                list.innerHTML = `<p style="color: #666; text-align: center; margin-top: 3rem; font-weight:300;">Your cart is currently empty.</p>`;
+            } else {
+                list.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <span style="font-size: 1.8rem">${item.emoji}</span>
+                        <div class="cart-item-details">
+                            <h4 class="cart-item-title">${item.name}</h4>
+                            <p class="cart-item-price">${item.quantity} × $${item.price}.00</p>
+                        </div>
+                        <button class="btn-remove" onclick="removeFromCart(${item.id})">Remove</button>
+                    </div>
+                `).join('');
+            }
+
+            // Calculate Subtotal
+            const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+            document.getElementById('cart-subtotal').innerText = `$${subtotal}.00`;
+        }
+
+        // 6. Luxury Dummy Checkout Alert
+        function checkout() {
+            if(cart.length === 0) {
+                alert("Your curation is empty.");
+                return;
+            }
+            alert("Order processed successfully. Welcome to the inner circle.");
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Run application on load
+        displayProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
